@@ -1,0 +1,629 @@
+{
+  "config": {
+    "transfer_penalty": 0.01,
+    "solver_time_limit": 30,
+    "candidate_tray_limit": 2,
+    "order_weights": {},
+    "demand_perturbation_pct": 0.05,
+    "volume_perturbation_pct": 0.05,
+    "inbound_perturbation_pct": 0.1,
+    "include_mixed_scenario": true,
+    "random_seed": 7
+  },
+  "metrics": {
+    "heuristic_success_rate": 1.0,
+    "mip_success_rate": 1.0,
+    "heuristic_after_range": {
+      "min": 1,
+      "max": 1,
+      "range": 0
+    },
+    "mip_after_range": {
+      "min": 2,
+      "max": 2,
+      "range": 0
+    },
+    "shared_feasible_average_gap": -1,
+    "shared_feasible_max_abs_gap": 1,
+    "heuristic_average_runtime": 0.0001,
+    "mip_average_runtime": 0.1453
+  },
+  "risk_flags": [],
+  "diagnosis": {
+    "level": "低风险",
+    "conclusion": "当前 Excel 模拟数据整体较稳定，可作为启发式与 MIP 对比的基础数据。",
+    "evidence": [],
+    "recommendations": [
+      "优先检查 `trans.csv` 是否出现过多搬运任务，防止数据过于理想化。",
+      "检查 `x.csv` 和 `y.csv`，确认订单是否出现过度碎片化拣选。",
+      "若 MIP 经常失败，优先核查需求是否逼近总供给上限，以及 `unit_volume` 是否过于保守。"
+    ],
+    "triggered_risk_flags": []
+  },
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "kind": "baseline",
+      "heuristic": {
+        "solver": "heuristic",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 1,
+          "after_total_pallets": 1,
+          "released_trays": 1,
+          "generated_task_count": 4,
+          "runtime_seconds": 0.0001
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 1,
+            "after_pallet_count": 1,
+            "improvement": 0,
+            "before_fulfilled": false,
+            "after_fulfilled": true
+          }
+        ]
+      },
+      "mip": {
+        "solver": "mip",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 0,
+          "after_total_pallets": 2,
+          "released_trays": 0,
+          "generated_task_count": 3,
+          "objective_value": 2.02,
+          "solver_status": "Optimal",
+          "runtime_seconds": 0.1241,
+          "transfer_penalty": 0.01,
+          "solver_time_limit": 30,
+          "candidate_trays_selected": 2,
+          "candidate_tray_limit": 2,
+          "selection_meta": {
+            "selected_count": 2,
+            "original_count": 2,
+            "expanded_for_supply": false,
+            "selected_tray_codes": [
+              "TRAY-001",
+              "TRAY-002"
+            ]
+          },
+          "before_fulfilled_orders": 0,
+          "after_fulfilled_orders": 1,
+          "artifact_paths": {
+            "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_baseline_mip\\solver_config.json",
+            "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_baseline_mip\\q.csv",
+            "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_baseline_mip\\alloc.csv",
+            "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_baseline_mip\\trans.csv",
+            "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_baseline_mip\\x.csv",
+            "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_baseline_mip\\y.csv",
+            "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_baseline_mip\\u.csv"
+          }
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 0,
+            "after_pallet_count": 2,
+            "improvement": -2,
+            "before_fulfilled": false,
+            "after_fulfilled": true,
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "demand_plus",
+      "kind": "demand",
+      "heuristic": {
+        "solver": "heuristic",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 2,
+          "after_total_pallets": 1,
+          "released_trays": 1,
+          "generated_task_count": 4,
+          "runtime_seconds": 0.0001
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 2,
+            "after_pallet_count": 1,
+            "improvement": 1,
+            "before_fulfilled": false,
+            "after_fulfilled": true
+          }
+        ]
+      },
+      "mip": {
+        "solver": "mip",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 0,
+          "after_total_pallets": 2,
+          "released_trays": 0,
+          "generated_task_count": 3,
+          "objective_value": 2.02,
+          "solver_status": "Optimal",
+          "runtime_seconds": 0.155,
+          "transfer_penalty": 0.01,
+          "solver_time_limit": 30,
+          "candidate_trays_selected": 2,
+          "candidate_tray_limit": 2,
+          "selection_meta": {
+            "selected_count": 2,
+            "original_count": 2,
+            "expanded_for_supply": false,
+            "selected_tray_codes": [
+              "TRAY-001",
+              "TRAY-002"
+            ]
+          },
+          "before_fulfilled_orders": 0,
+          "after_fulfilled_orders": 1,
+          "artifact_paths": {
+            "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_plus_mip\\solver_config.json",
+            "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_plus_mip\\q.csv",
+            "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_plus_mip\\alloc.csv",
+            "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_plus_mip\\trans.csv",
+            "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_plus_mip\\x.csv",
+            "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_plus_mip\\y.csv",
+            "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_plus_mip\\u.csv"
+          }
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 0,
+            "after_pallet_count": 2,
+            "improvement": -2,
+            "before_fulfilled": false,
+            "after_fulfilled": true,
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "demand_minus",
+      "kind": "demand",
+      "heuristic": {
+        "solver": "heuristic",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 1,
+          "after_total_pallets": 1,
+          "released_trays": 1,
+          "generated_task_count": 4,
+          "runtime_seconds": 0.0001
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 1,
+            "after_pallet_count": 1,
+            "improvement": 0,
+            "before_fulfilled": false,
+            "after_fulfilled": true
+          }
+        ]
+      },
+      "mip": {
+        "solver": "mip",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 0,
+          "after_total_pallets": 2,
+          "released_trays": 0,
+          "generated_task_count": 3,
+          "objective_value": 2.02,
+          "solver_status": "Optimal",
+          "runtime_seconds": 0.1238,
+          "transfer_penalty": 0.01,
+          "solver_time_limit": 30,
+          "candidate_trays_selected": 2,
+          "candidate_tray_limit": 2,
+          "selection_meta": {
+            "selected_count": 2,
+            "original_count": 2,
+            "expanded_for_supply": false,
+            "selected_tray_codes": [
+              "TRAY-001",
+              "TRAY-002"
+            ]
+          },
+          "before_fulfilled_orders": 0,
+          "after_fulfilled_orders": 1,
+          "artifact_paths": {
+            "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_minus_mip\\solver_config.json",
+            "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_minus_mip\\q.csv",
+            "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_minus_mip\\alloc.csv",
+            "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_minus_mip\\trans.csv",
+            "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_minus_mip\\x.csv",
+            "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_minus_mip\\y.csv",
+            "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_demand_minus_mip\\u.csv"
+          }
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 0,
+            "after_pallet_count": 2,
+            "improvement": -2,
+            "before_fulfilled": false,
+            "after_fulfilled": true,
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "volume_plus",
+      "kind": "volume",
+      "heuristic": {
+        "solver": "heuristic",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 1,
+          "after_total_pallets": 1,
+          "released_trays": 1,
+          "generated_task_count": 4,
+          "runtime_seconds": 0.0001
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 1,
+            "after_pallet_count": 1,
+            "improvement": 0,
+            "before_fulfilled": false,
+            "after_fulfilled": true
+          }
+        ]
+      },
+      "mip": {
+        "solver": "mip",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 0,
+          "after_total_pallets": 2,
+          "released_trays": 0,
+          "generated_task_count": 3,
+          "objective_value": 2.02,
+          "solver_status": "Optimal",
+          "runtime_seconds": 0.1257,
+          "transfer_penalty": 0.01,
+          "solver_time_limit": 30,
+          "candidate_trays_selected": 2,
+          "candidate_tray_limit": 2,
+          "selection_meta": {
+            "selected_count": 2,
+            "original_count": 2,
+            "expanded_for_supply": false,
+            "selected_tray_codes": [
+              "TRAY-001",
+              "TRAY-002"
+            ]
+          },
+          "before_fulfilled_orders": 0,
+          "after_fulfilled_orders": 1,
+          "artifact_paths": {
+            "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_plus_mip\\solver_config.json",
+            "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_plus_mip\\q.csv",
+            "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_plus_mip\\alloc.csv",
+            "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_plus_mip\\trans.csv",
+            "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_plus_mip\\x.csv",
+            "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_plus_mip\\y.csv",
+            "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_plus_mip\\u.csv"
+          }
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 0,
+            "after_pallet_count": 2,
+            "improvement": -2,
+            "before_fulfilled": false,
+            "after_fulfilled": true,
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "volume_minus",
+      "kind": "volume",
+      "heuristic": {
+        "solver": "heuristic",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 1,
+          "after_total_pallets": 1,
+          "released_trays": 1,
+          "generated_task_count": 4,
+          "runtime_seconds": 0.0002
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 1,
+            "after_pallet_count": 1,
+            "improvement": 0,
+            "before_fulfilled": false,
+            "after_fulfilled": true
+          }
+        ]
+      },
+      "mip": {
+        "solver": "mip",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 0,
+          "after_total_pallets": 2,
+          "released_trays": 0,
+          "generated_task_count": 3,
+          "objective_value": 2.02,
+          "solver_status": "Optimal",
+          "runtime_seconds": 0.1194,
+          "transfer_penalty": 0.01,
+          "solver_time_limit": 30,
+          "candidate_trays_selected": 2,
+          "candidate_tray_limit": 2,
+          "selection_meta": {
+            "selected_count": 2,
+            "original_count": 2,
+            "expanded_for_supply": false,
+            "selected_tray_codes": [
+              "TRAY-001",
+              "TRAY-002"
+            ]
+          },
+          "before_fulfilled_orders": 0,
+          "after_fulfilled_orders": 1,
+          "artifact_paths": {
+            "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_minus_mip\\solver_config.json",
+            "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_minus_mip\\q.csv",
+            "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_minus_mip\\alloc.csv",
+            "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_minus_mip\\trans.csv",
+            "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_minus_mip\\x.csv",
+            "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_minus_mip\\y.csv",
+            "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_volume_minus_mip\\u.csv"
+          }
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 0,
+            "after_pallet_count": 2,
+            "improvement": -2,
+            "before_fulfilled": false,
+            "after_fulfilled": true,
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "inbound_plus",
+      "kind": "inbound",
+      "heuristic": {
+        "solver": "heuristic",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 1,
+          "after_total_pallets": 1,
+          "released_trays": 1,
+          "generated_task_count": 4,
+          "runtime_seconds": 0.0001
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 1,
+            "after_pallet_count": 1,
+            "improvement": 0,
+            "before_fulfilled": false,
+            "after_fulfilled": true
+          }
+        ]
+      },
+      "mip": {
+        "solver": "mip",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 0,
+          "after_total_pallets": 2,
+          "released_trays": 0,
+          "generated_task_count": 3,
+          "objective_value": 2.02,
+          "solver_status": "Optimal",
+          "runtime_seconds": 0.2047,
+          "transfer_penalty": 0.01,
+          "solver_time_limit": 30,
+          "candidate_trays_selected": 2,
+          "candidate_tray_limit": 2,
+          "selection_meta": {
+            "selected_count": 2,
+            "original_count": 2,
+            "expanded_for_supply": false,
+            "selected_tray_codes": [
+              "TRAY-001",
+              "TRAY-002"
+            ]
+          },
+          "before_fulfilled_orders": 0,
+          "after_fulfilled_orders": 1,
+          "artifact_paths": {
+            "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_plus_mip\\solver_config.json",
+            "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_plus_mip\\q.csv",
+            "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_plus_mip\\alloc.csv",
+            "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_plus_mip\\trans.csv",
+            "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_plus_mip\\x.csv",
+            "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_plus_mip\\y.csv",
+            "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_plus_mip\\u.csv"
+          }
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 0,
+            "after_pallet_count": 2,
+            "improvement": -2,
+            "before_fulfilled": false,
+            "after_fulfilled": true,
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "inbound_minus",
+      "kind": "inbound",
+      "heuristic": {
+        "solver": "heuristic",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 1,
+          "after_total_pallets": 1,
+          "released_trays": 1,
+          "generated_task_count": 4,
+          "runtime_seconds": 0.0001
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 1,
+            "after_pallet_count": 1,
+            "improvement": 0,
+            "before_fulfilled": false,
+            "after_fulfilled": true
+          }
+        ]
+      },
+      "mip": {
+        "solver": "mip",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 0,
+          "after_total_pallets": 2,
+          "released_trays": 0,
+          "generated_task_count": 4,
+          "objective_value": 2.02,
+          "solver_status": "Optimal",
+          "runtime_seconds": 0.1372,
+          "transfer_penalty": 0.01,
+          "solver_time_limit": 30,
+          "candidate_trays_selected": 2,
+          "candidate_tray_limit": 2,
+          "selection_meta": {
+            "selected_count": 2,
+            "original_count": 2,
+            "expanded_for_supply": false,
+            "selected_tray_codes": [
+              "TRAY-001",
+              "TRAY-002"
+            ]
+          },
+          "before_fulfilled_orders": 0,
+          "after_fulfilled_orders": 1,
+          "artifact_paths": {
+            "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_minus_mip\\solver_config.json",
+            "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_minus_mip\\q.csv",
+            "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_minus_mip\\alloc.csv",
+            "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_minus_mip\\trans.csv",
+            "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_minus_mip\\x.csv",
+            "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_minus_mip\\y.csv",
+            "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_inbound_minus_mip\\u.csv"
+          }
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 0,
+            "after_pallet_count": 2,
+            "improvement": -2,
+            "before_fulfilled": false,
+            "after_fulfilled": true,
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "mixed_noise",
+      "kind": "mixed",
+      "heuristic": {
+        "solver": "heuristic",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 1,
+          "after_total_pallets": 1,
+          "released_trays": 1,
+          "generated_task_count": 4,
+          "runtime_seconds": 0.0001
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 1,
+            "after_pallet_count": 1,
+            "improvement": 0,
+            "before_fulfilled": false,
+            "after_fulfilled": true
+          }
+        ]
+      },
+      "mip": {
+        "solver": "mip",
+        "status": "SUCCEEDED",
+        "summary": {
+          "before_total_pallets": 0,
+          "after_total_pallets": 2,
+          "released_trays": 0,
+          "generated_task_count": 3,
+          "objective_value": 2.02,
+          "solver_status": "Optimal",
+          "runtime_seconds": 0.1722,
+          "transfer_penalty": 0.01,
+          "solver_time_limit": 30,
+          "candidate_trays_selected": 2,
+          "candidate_tray_limit": 2,
+          "selection_meta": {
+            "selected_count": 2,
+            "original_count": 2,
+            "expanded_for_supply": false,
+            "selected_tray_codes": [
+              "TRAY-001",
+              "TRAY-002"
+            ]
+          },
+          "before_fulfilled_orders": 0,
+          "after_fulfilled_orders": 1,
+          "artifact_paths": {
+            "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_mixed_noise_mip\\solver_config.json",
+            "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_mixed_noise_mip\\q.csv",
+            "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_mixed_noise_mip\\alloc.csv",
+            "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_mixed_noise_mip\\trans.csv",
+            "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_mixed_noise_mip\\x.csv",
+            "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_mixed_noise_mip\\y.csv",
+            "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\stability_mixed_noise_mip\\u.csv"
+          }
+        },
+        "order_comparisons": [
+          {
+            "order_code": "ORD-001",
+            "before_pallet_count": 0,
+            "after_pallet_count": 2,
+            "improvement": -2,
+            "before_fulfilled": false,
+            "after_fulfilled": true,
+            "weight": 1.0
+          }
+        ]
+      }
+    }
+  ]
+}

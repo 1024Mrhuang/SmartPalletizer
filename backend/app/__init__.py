@@ -1,0 +1,1 @@
+"""SmartPalletizer backend package."""

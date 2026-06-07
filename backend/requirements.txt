@@ -1,0 +1,10 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+sqlalchemy==2.0.36
+pydantic==2.10.3
+python-multipart==0.0.19
+openpyxl==3.1.5
+httpx==0.28.1
+pytest==8.3.4
+matplotlib==3.10.9
+pulp==3.3.1

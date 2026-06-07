@@ -1,0 +1,73 @@
+{
+  "config": {
+    "transfer_penalty": 0.01,
+    "solver_time_limit": 60,
+    "candidate_tray_limit": null,
+    "order_weights": {}
+  },
+  "selection_meta": {
+    "selected_count": 2,
+    "original_count": 2,
+    "expanded_for_supply": false,
+    "selected_tray_codes": [
+      "TRAY-001",
+      "TRAY-002"
+    ]
+  },
+  "heuristic": {
+    "before_total_pallets": 1,
+    "after_total_pallets": 1,
+    "released_trays": 1,
+    "generated_task_count": 4,
+    "runtime_seconds": 0.0001,
+    "candidate_trays_selected": 2
+  },
+  "mip": {
+    "before_total_pallets": 0,
+    "after_total_pallets": 2,
+    "released_trays": 0,
+    "generated_task_count": 3,
+    "objective_value": 2.02,
+    "solver_status": "Optimal",
+    "runtime_seconds": 0.0741,
+    "transfer_penalty": 0.01,
+    "solver_time_limit": 60,
+    "candidate_trays_selected": 2,
+    "candidate_tray_limit": null,
+    "selection_meta": {
+      "selected_count": 2,
+      "original_count": 2,
+      "expanded_for_supply": false,
+      "selected_tray_codes": [
+        "TRAY-001",
+        "TRAY-002"
+      ]
+    },
+    "before_fulfilled_orders": 0,
+    "after_fulfilled_orders": 1,
+    "artifact_paths": {
+      "solver_config": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\benchmark_mip\\solver_config.json",
+      "q": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\benchmark_mip\\q.csv",
+      "alloc": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\benchmark_mip\\alloc.csv",
+      "trans": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\benchmark_mip\\trans.csv",
+      "x": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\benchmark_mip\\x.csv",
+      "y": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\benchmark_mip\\y.csv",
+      "u": "D:\\AGENT\\SmartPalletizer\\backend\\artifacts\\benchmark_mip\\u.csv"
+    }
+  },
+  "comparison": {
+    "after_pallet_gap": -1,
+    "generated_task_gap": 1,
+    "runtime_gap_seconds": -0.074
+  },
+  "orders": [
+    {
+      "order_code": "ORD-001",
+      "heuristic_before": 1,
+      "heuristic_after": 1,
+      "mip_before": 0,
+      "mip_after": 2,
+      "weight": 1.0
+    }
+  ]
+}

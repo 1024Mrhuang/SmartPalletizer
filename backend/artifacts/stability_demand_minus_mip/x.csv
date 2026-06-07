@@ -1,0 +1,3 @@
+order_code,material_code,tray_code,qty
+ORD-001,MAT-001,TRAY-001,9.5
+ORD-001,MAT-002,RESERVE-004,4.75
